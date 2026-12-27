@@ -1457,25 +1457,6 @@
       margin-top: 1px;
     }
 
-    .vault-demo-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(249, 115, 22, 0.14);
-      border: 1px solid rgba(249, 115, 22, 0.32);
-      color: #ea580c;
-      font-size: 9.8px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
-    html.dark .vault-demo-badge {
-      color: #fb923c;
-    }
-
     .vault-meta-row {
       display: flex;
       flex-wrap: wrap;
@@ -1507,12 +1488,31 @@
       box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
     }
 
-    .btn-modal-demo {
+    .btn-vault-tut {
+      width: 100%;
+      height: 37px;
+      min-height: 37px;
+      margin-top: 8px;
+      padding: 0 12px;
+      border-radius: 11px;
       background: var(--surface-2);
-      color: var(--muted);
       border: 1px solid var(--border);
-      cursor: not-allowed;
-      opacity: 0.85;
+      outline: none;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-vault-tut:active {
+      transform: scale(0.97);
     }
 
     .vault-logo-img {
@@ -2845,12 +2845,9 @@
     {
       "id": "root-temperature-root",
       "title": "Temperature Root",
-      "category": "Root App",
       "image": "https://i.postimg.cc/pXVgjxkz/Picsart-26-12-27-09-27-06-706.png",
-      "isDemo": false,
       "description": "আপনি কি Temperature Root App টি Download করতে চান? তাহলে নিচের Download বাটনে চাপুন।",
-      "downloadUrl": "https://t.me/minhajafrad",
-      "tutorialUrl": ""
+      "downloadUrl": "https://t.me/minhajafrad"
     }
   ],
   "FOOTER_INFO_ITEMS": [
@@ -3003,17 +3000,8 @@
       return { bg: "rgba(244,63,94,0.12)", sub: "Minhaj Afrad Official", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>' };
     }
 
-    function rootIconMeta(id) {
-      if (id === "root-magisk-demo") {
-        return { bg: "rgba(16,185,129,0.12)", sub: "Root Manager · Demo", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' };
-      }
-      if (id === "root-kernelsu-demo") {
-        return { bg: "rgba(249,115,22,0.12)", sub: "Kernel Root · Demo", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>' };
-      }
-      if (id === "root-checker-demo") {
-        return { bg: "rgba(59,130,246,0.12)", sub: "Verification · Demo", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' };
-      }
-      return { bg: "rgba(139,92,246,0.12)", sub: "System Tool · Demo", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>' };
+    function rootIconMeta() {
+      return { bg: "rgba(249,115,22,0.12)", sub: "Minhaj Afrad Official", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="8.5 11.5 10.5 13.5 8.5 15.5"/><line x1="12.5" y1="15.5" x2="15.5" y2="15.5"/></svg>' };
     }
 
     function copyText(text, label, btn) {
@@ -3494,8 +3482,8 @@
       }) || null;
     }
 
-    function isRootDemoItem(res) {
-      return Boolean(!res || res.isDemo || !res.downloadUrl || res.downloadUrl === "#");
+    function isTelegramUrl(url) {
+      return /t\.me\//i.test(String(url || ""));
     }
 
     function isPlainLeftClick(ev) {
@@ -3552,19 +3540,18 @@
 
     window.startRootDownload = function(id, ev) {
       if (!isPlainLeftClick(ev)) return true;
-      if (ev && ev.preventDefault) ev.preventDefault();
       if (!isSessionPrivUnlocked()) {
+        if (ev && ev.preventDefault) ev.preventDefault();
         state.vaultMode = "root";
         forceAutoLockVault("ডাউনলোড করার আগে বৈধ Access Key দিয়ে আবার লগইন করুন।", "root");
         return false;
       }
       var res = findRootResourceItem(id);
-      if (isRootDemoItem(res)) {
-        showToast("এটি একটি ডেমো আইটেম — পরে আসল লিংক যুক্ত করা হবে");
+      if (!res || !res.downloadUrl || res.downloadUrl === "#") {
+        if (ev && ev.preventDefault) ev.preventDefault();
         return false;
       }
-      var isTelegramLink = /t\.me\//i.test(String(res.downloadUrl || ""));
-      if (isTelegramLink) {
+      if (isTelegramUrl(res.downloadUrl)) {
         showToast(res.title + " ওপেন হচ্ছে...");
         setTimeout(function() {
           stopAndCloseOverlaysSilent();
@@ -3574,9 +3561,10 @@
             vaultScrollY: window.scrollY || document.documentElement.scrollTop || 0
           }, "/root-vault");
           updateDocumentTitle();
-        }, 180);
+        }, 700);
         return true;
       }
+      if (ev && ev.preventDefault) ev.preventDefault();
       triggerDirectDownload(res.downloadUrl, res.title);
       showToast(res.title + " ডাউনলোড শুরু হচ্ছে...");
       setTimeout(function() {
@@ -4438,6 +4426,13 @@
       return false;
     };
 
+    window.handleRootTutorialClick = function(ev, resId) {
+      if (!isPlainLeftClick(ev)) return true;
+      if (ev && ev.preventDefault) ev.preventDefault();
+      runTopNavAnimation(function() { openRootTutorialModal(resId); });
+      return false;
+    };
+
     function cardHTML(item, isTrending) {
       var cleanDl = String(item.downloads || "").replace(/\+$/, "");
       var badgeInner = isTrending
@@ -4699,10 +4694,8 @@
 
       var rootList = DATA.ROOT_RESOURCES || [];
       var cards = rootList.map(function(res, idx) {
-        var meta = rootIconMeta(res.id);
-        var isDemo = isRootDemoItem(res);
+        var meta = rootIconMeta();
         var numLabel = (idx + 1) < 10 ? ("0" + (idx + 1)) : String(idx + 1);
-        var hasTut = Boolean(res.tutorialUrl && res.tutorialUrl !== "#");
         var hasMeta = Boolean(res.version || res.size);
         var iconBox = res.image
           ? '<div class="vault-icon-box" style="width:46px;height:46px;overflow:hidden;border:1px solid var(--border);background:var(--surface-2);">' +
@@ -4722,20 +4715,17 @@
             '<div style="flex:1;min-width:0;">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
                 '<strong style="font-size:14.8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(res.title) + '</strong>' +
-                '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
-                  (isDemo ? '<span class="vault-demo-badge">DEMO</span>' : '') +
-                  '<span class="mono" style="font-size:11px;color:var(--muted);">' + numLabel + '</span>' +
-                '</div>' +
+                '<span class="mono" style="font-size:11px;color:var(--muted);flex-shrink:0;">' + numLabel + '</span>' +
               '</div>' +
-              '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + esc(res.category || "Root App") + '</div>' +
+              '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Minhaj Afrad Official</div>' +
             '</div>' +
           '</div>' +
           '<p style="font-size:12.8px;line-height:1.58;color:var(--muted);margin-bottom:13px;flex:1;">' + esc(res.description) + '</p>' +
           metaHtml +
           '<div class="vault-card-actions">' +
-            (hasTut ? '<a href="' + esc(res.tutorialUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-vault-preview">Tutorial</a>' : '') +
-            '<a href="' + esc(res.routePath) + '" class="btn-vault-dl" onclick="return handleRootDlConfirmClick(event, \'' + esc(res.id) + '\')">' + ICONS.dlSm + '<span>' + (isDemo ? 'Preview Demo' : 'Download App') + '</span></a>' +
+            '<a href="' + esc(res.routePath) + '" class="btn-vault-dl" onclick="return handleRootDlConfirmClick(event, \'' + esc(res.id) + '\')">' + ICONS.dlSm + '<span>Download App</span></a>' +
           '</div>' +
+          '<a href="' + esc(res.routePath + '/tutorial') + '" class="btn-vault-tut" onclick="return handleRootTutorialClick(event, \'' + esc(res.id) + '\')">' + ICONS.playCircle + '<span>Install Problem Fix Tutorial</span></a>' +
         '</article>';
       }).join("");
 
@@ -4940,6 +4930,22 @@
       updateDocumentTitle(item ? (item.name + " Tutorial") : "Install Tutorial");
     };
 
+    window.openRootTutorialModal = function(idOrSlug) {
+      if (!isSessionPrivUnlocked()) {
+        forceAutoLockVault("আপনার Access Key-এর মেয়াদ শেষ হয়ে গেছে। আবার বৈধ Key দিয়ে লগইন করুন।", "root");
+        return;
+      }
+      var res = findRootResourceItem(idOrSlug);
+      if (!res) return;
+      state.vaultMode = "root";
+      pushModalPath(res.routePath + "/tutorial");
+      renderTutorialModalSilent({
+        name: res.title,
+        tutorialVideoUrl: res.tutorialVideoUrl || res.tutorialUrl || ""
+      });
+      updateDocumentTitle(res.title + " Tutorial");
+    };
+
     function syncPrivKeyClearBtn() {
       var inp = document.getElementById("privKeyInput");
       var clr = document.getElementById("privKeyClearBtn");
@@ -5100,34 +5106,27 @@
     }
 
     function renderRootDlConfirmSilent(res) {
-      var isDemo = isRootDemoItem(res);
-      var isTelegramLink = /t\.me\//i.test(String(res.downloadUrl || ""));
+      var isTg = isTelegramUrl(res.downloadUrl);
       var metaParts = [];
       if (res.version) metaParts.push(res.version);
       if (res.size) metaParts.push(res.size);
-      if (isDemo) metaParts.push("Demo");
       var metaLine = metaParts.length
         ? metaParts.join(" • ")
-        : (isTelegramLink ? "Ready to Download via Telegram" : "Ready to Download");
+        : (isTg ? "Ready to Download via Telegram" : "Ready to Download");
       var badgeHtml = res.image
         ? '<div class="modal-logo-badge"><img src="' + esc(res.image) + '" alt="' + esc(res.title) + '" class="vault-logo-img" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';" /></div>'
         : '<div class="modal-icon-badge root-badge">' + ICONS.rootShield + '</div>';
-      var dlHref = isDemo ? "#" : (isTelegramLink ? res.downloadUrl : resolveDownloadInfo(res.downloadUrl, res.title).url);
-      var dlAttrs = isTelegramLink ? ' target="_blank" rel="noopener noreferrer"' : '';
+      var dlHref = isTg ? res.downloadUrl : resolveDownloadInfo(res.downloadUrl, res.title).url;
+      var dlAttrs = isTg ? ' target="_blank" rel="noopener noreferrer"' : '';
       showModalHTMLSilent(
         '<div style="text-align:center;">' +
           badgeHtml +
           '<h3 class="modal-title">' + esc(res.title) + '</h3>' +
           '<div class="modal-sub">' + esc(metaLine) + '</div>' +
           '<p class="modal-desc">' + esc(res.description) + '</p>' +
-          (isDemo
-            ? '<p style="font-size:11.8px;color:#ea580c;background:rgba(249,115,22,0.09);border:1px solid rgba(249,115,22,0.25);border-radius:10px;padding:8px 10px;margin:-4px 0 14px;line-height:1.5;">এটি একটি ডেমো আইটেম। পরে আপনি আপনার আসল ডাউনলোড লিংক যুক্ত করলে এখান থেকে সরাসরি ফাইল ডাউনলোড হবে।</p>'
-            : '') +
           '<div class="modal-action-row">' +
-            '<button type="button" class="btn-modal btn-modal-cancel" onclick="closeModal()">' + (isDemo ? 'Close' : 'Cancel') + '</button>' +
-            (isDemo
-              ? '<button type="button" class="btn-modal btn-modal-demo" onclick="startRootDownload(\'' + esc(res.id) + '\', event)"><span>Demo Link (Soon)</span></button>'
-              : '<a href="' + esc(dlHref) + '"' + dlAttrs + ' class="btn-modal btn-modal-primary" onclick="return startRootDownload(\'' + esc(res.id) + '\', event)">' + ICONS.dlSm + '<span>Download Now</span></a>') +
+            '<button type="button" class="btn-modal btn-modal-cancel" onclick="closeModal()">Cancel</button>' +
+            '<a href="' + esc(dlHref) + '"' + dlAttrs + ' class="btn-modal btn-modal-primary" onclick="return startRootDownload(\'' + esc(res.id) + '\', event)">' + ICONS.dlSm + '<span>Download Now</span></a>' +
           '</div>' +
         '</div>'
       );
@@ -5376,7 +5375,12 @@
       }
       if (first === "root" && second) {
         var rootObj = findRootResourceItem(second);
-        if (rootObj) return { type: "root-res", res: rootObj, canonicalPath: rootObj.routePath };
+        if (rootObj) {
+          if (third === "tutorial") {
+            return { type: "root-tutorial", res: rootObj, canonicalPath: rootObj.routePath + "/tutorial" };
+          }
+          return { type: "root-res", res: rootObj, canonicalPath: rootObj.routePath };
+        }
       }
       if ((first === "app" || first === "game" || first === "prompt") && second) {
         var catItem = findCatalogItem(second, first);
@@ -5690,6 +5694,49 @@
           syncBaseRenderAndScroll(hs, isInitialLoad);
           renderRootDlConfirmSilent(parsed.res);
           updateDocumentTitle(parsed.res.title);
+          startVaultSecurityGuard();
+          revalidateActiveVaultSession();
+          if (isInitialLoad) {
+            setHistorySafe("replace", {
+              tab: state.tab,
+              underlyingPrivate: true,
+              underlyingVaultMode: "root",
+              canBackFromModal: Boolean(hs.canBackFromModal),
+              canBackToList: Boolean(hs.canBackToList)
+            }, parsed.canonicalPath);
+          }
+        } else {
+          pendingPrivateTargetPath = parsed.res.routePath;
+          state.selectedItem = null;
+          state.privateUnlocked = false;
+          state.vaultMode = "root";
+          state.tab = hs.tab || "home";
+          syncBaseRenderAndScroll(hs, isInitialLoad);
+          renderPrivateLoginModalSilent("", "root");
+          updateDocumentTitle("Root Vault Login");
+          if (isInitialLoad) {
+            setHistorySafe("replace", {
+              tab: state.tab,
+              canBackFromModal: Boolean(hs.canBackFromModal),
+              canBackToList: Boolean(hs.canBackToList),
+              underlyingVaultMode: "root"
+            }, parsed.canonicalPath);
+          }
+        }
+        return;
+      }
+
+      if (parsed.type === "root-tutorial" && parsed.res) {
+        if (isSessionPrivUnlocked()) {
+          state.selectedItem = null;
+          state.privateUnlocked = true;
+          state.vaultMode = "root";
+          syncBaseRenderAndScroll(hs, isInitialLoad);
+          renderTutorialModalSilent({
+            name: parsed.res.title,
+            tutorialVideoUrl: parsed.res.tutorialVideoUrl || parsed.res.tutorialUrl || ""
+          });
+          updateDocumentTitle(parsed.res.title + " Tutorial");
           startVaultSecurityGuard();
           revalidateActiveVaultSession();
           if (isInitialLoad) {
