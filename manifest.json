@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Minhaj Apps",
+  "short_name": "Minhaj Apps",
+  "description": "Minhaj Apps by Minhaj Afrad — Android apps, games, AI prompts, tools and downloadable resources.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f9fc",
+  "theme_color": "#10b981",
+  "lang": "bn",
+  "categories": ["utilities", "entertainment", "tools"],
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
