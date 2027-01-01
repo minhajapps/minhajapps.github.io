@@ -1,18 +1,88 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!doctype html>
+<!--
+  Copyright (c) 2026-2027 Minhaj Afrad. All Rights Reserved.
+  Official GitHub Pages SPA 404 redirect handler for https://minhajapps.github.io
+-->
+<html lang="bn" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Minhaj Apps</title>
-  <link rel="icon" type="image/png" sizes="384x384" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <meta name="robots" content="noindex,follow" />
+  <meta name="author" content="Minhaj Afrad" />
+  <meta name="copyright" content="© Minhaj Afrad — All Rights Reserved" />
+  <title>Redirecting — Minhaj Apps</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1120;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 340px;
+      width: 100%;
+      background: #131c31;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(16, 185, 129, 0.22);
+      border-top-color: #10b981;
+      margin: 0 auto 14px;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #f8fafc; }
+    p { font-size: 13px; color: #94a3b8; margin-bottom: 16px; line-height: 1.5; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #10b981;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
   <script>
     (function () {
-      var l = window.location;
-      var fullPath = l.pathname + l.search + l.hash;
-      try { sessionStorage.setItem('minhaj_spa_redirect', fullPath); } catch (e) {}
-      l.replace(l.protocol + '//' + l.host + '/?r=' + encodeURIComponent(fullPath));
+      try {
+        var path = (window.location.pathname || "/") + (window.location.search || "") + (window.location.hash || "");
+        if (!path || path.charAt(0) !== "/" || path.indexOf("//") === 0) {
+          path = "/";
+        }
+        try {
+          sessionStorage.setItem("minhaj_spa_redirect", path);
+        } catch (e) {}
+        var target = "/?r=" + encodeURIComponent(path);
+        window.location.replace(target);
+      } catch (err) {
+        window.location.replace("/");
+      }
     })();
   </script>
 </head>
-<body></body>
+<body>
+  <div class="card">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>Minhaj Apps লোড হচ্ছে...</h1>
+    <p>আপনাকে সঠিক পেজে নিয়ে যাওয়া হচ্ছে। স্বয়ংক্রিয়ভাবে না গেলে নিচে চাপুন।</p>
+    <a href="/">হোম পেজে যান</a>
+  </div>
+</body>
 </html>
